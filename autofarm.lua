@@ -12,8 +12,8 @@ autoFarm.Parent = coreGui
 
 local mainFrame = Instance.new("Frame")
 mainFrame.Name = "MainFrame"
-mainFrame.Size = UDim2.new(0, 150, 0, 100)
-mainFrame.Position = UDim2.new(0.75529, 0, 0.15706, 0)
+mainFrame.Size = UDim2.new(0, 335, 0, 199)
+mainFrame.Position = UDim2.new(0.25176, 0, 0.28399, 0)
 mainFrame.BackgroundColor3 = Color3.fromRGB(51, 51, 51)
 mainFrame.BorderColor3 = Color3.fromRGB(0, 0, 0)
 mainFrame.BorderSizePixel = 0
@@ -76,89 +76,228 @@ local closeButtonCorner = Instance.new("UICorner")
 closeButtonCorner.CornerRadius = UDim.new(0, 4)
 closeButtonCorner.Parent = closeButton
 
-local textBox = Instance.new("TextBox")
-textBox.Name = "TextBox"
-textBox.Size = UDim2.new(0.7, 0, 0.3, 0)
-textBox.Position = UDim2.new(0.14667, 0, 0.2, 0)
-textBox.BackgroundColor3 = Color3.fromRGB(31, 31, 31)
-textBox.BorderColor3 = Color3.fromRGB(0, 0, 0)
-textBox.BorderSizePixel = 0
-textBox.Text = "STAGE (1-9)"
-textBox.TextColor3 = Color3.fromRGB(255, 255, 255)
-textBox.TextSize = 14
-textBox.TextScaled = true
-textBox.TextWrapped = true
-textBox.CursorPosition = -1
-textBox.FontFace = Font.new("rbxasset://fonts/families/FredokaOne.json", Enum.FontWeight.Regular, Enum.FontStyle.Normal)
-textBox.Parent = mainFrame
+local nameText = Instance.new("TextLabel")
+nameText.Name = "NameText"
+nameText.Size = UDim2.new(0, 200, 0, 29)
+nameText.Position = UDim2.new(0.2, 0, 0, 0)
+nameText.BackgroundTransparency = 1
+nameText.Text = "Auto Farm by Capyvan7"
+nameText.TextColor3 = Color3.fromRGB(255, 255, 255)
+nameText.TextSize = 14
+nameText.FontFace = Font.new("rbxasset://fonts/families/FredokaOne.json", Enum.FontWeight.Regular, Enum.FontStyle.Normal)
+nameText.Parent = mainFrame
 
-local textBoxStroke = Instance.new("UIStroke")
-textBoxStroke.Thickness = 2
-textBoxStroke.Color = Color3.fromRGB(21, 21, 21)
-textBoxStroke.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
-textBoxStroke.Parent = textBox
+local autoFarmButton = Instance.new("TextButton")
+autoFarmButton.Name = "AutoFarmButton"
+autoFarmButton.Size = UDim2.new(0, 122, 0, 35)
+autoFarmButton.Position = UDim2.new(-0.00299, 0, 0.14573, 0)
+autoFarmButton.BackgroundColor3 = Color3.fromRGB(31, 31, 31)
+autoFarmButton.BorderColor3 = Color3.fromRGB(0, 0, 0)
+autoFarmButton.BorderSizePixel = 0
+autoFarmButton.Text = "Auto Farm"
+autoFarmButton.TextColor3 = Color3.fromRGB(255, 255, 255)
+autoFarmButton.TextSize = 14
+autoFarmButton.TextScaled = true
+autoFarmButton.TextWrapped = true
+autoFarmButton.FontFace = Font.new("rbxasset://fonts/families/FredokaOne.json", Enum.FontWeight.Regular, Enum.FontStyle.Normal)
+autoFarmButton.Parent = mainFrame
 
-local button = Instance.new("TextButton")
-button.Name = "Button"
-button.Size = UDim2.new(0.7, 0, 0.3, 0)
-button.Position = UDim2.new(0.14667, 0, 0.59, 0)
-button.BackgroundColor3 = Color3.fromRGB(255, 0, 0)
-button.BorderColor3 = Color3.fromRGB(0, 0, 0)
-button.BorderSizePixel = 0
-button.Text = "Auto Farm: OFF"
-button.TextColor3 = Color3.fromRGB(86, 0, 0)
-button.TextSize = 14
-button.TextScaled = true
-button.TextWrapped = true
-button.FontFace = Font.new("rbxasset://fonts/families/FredokaOne.json", Enum.FontWeight.Regular, Enum.FontStyle.Normal)
-button.Parent = mainFrame
+local teleportsButton = Instance.new("TextButton")
+teleportsButton.Name = "TeleportsButton"
+teleportsButton.Size = UDim2.new(0, 122, 0, 35)
+teleportsButton.Position = UDim2.new(-0.00299, 0, 0.41206, 0)
+teleportsButton.BackgroundColor3 = Color3.fromRGB(31, 31, 31)
+teleportsButton.BorderColor3 = Color3.fromRGB(0, 0, 0)
+teleportsButton.BorderSizePixel = 0
+teleportsButton.Text = "Teleports"
+teleportsButton.TextColor3 = Color3.fromRGB(255, 255, 255)
+teleportsButton.TextSize = 14
+teleportsButton.TextScaled = true
+teleportsButton.TextWrapped = true
+teleportsButton.FontFace = Font.new("rbxasset://fonts/families/FredokaOne.json", Enum.FontWeight.Regular, Enum.FontStyle.Normal)
+teleportsButton.Parent = mainFrame
 
-local buttonStroke = Instance.new("UIStroke")
-buttonStroke.Thickness = 2
-buttonStroke.Color = Color3.fromRGB(86, 0, 0)
-buttonStroke.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
-buttonStroke.Parent = button
+local autoFarmFrame = Instance.new("Frame")
+autoFarmFrame.Name = "AutoFarmFrame"
+autoFarmFrame.Size = UDim2.new(0, 204, 0, 170)
+autoFarmFrame.Position = UDim2.new(0.39104, 0, 0.14573, 0)
+autoFarmFrame.BackgroundTransparency = 1
+autoFarmFrame.BorderSizePixel = 0
+autoFarmFrame.Visible = true
+autoFarmFrame.Parent = mainFrame
+
+local farmTextBox = Instance.new("TextBox")
+farmTextBox.Name = "TextBox"
+farmTextBox.Size = UDim2.new(0.67549, 0, 0.1977, 0)
+farmTextBox.Position = UDim2.new(0.16137, 0, 0.18824, 0)
+farmTextBox.BackgroundColor3 = Color3.fromRGB(31, 31, 31)
+farmTextBox.BorderColor3 = Color3.fromRGB(0, 0, 0)
+farmTextBox.BorderSizePixel = 0
+farmTextBox.Text = "STAGE (1-9)"
+farmTextBox.TextColor3 = Color3.fromRGB(255, 255, 255)
+farmTextBox.TextSize = 14
+farmTextBox.TextScaled = true
+farmTextBox.TextWrapped = true
+farmTextBox.CursorPosition = -1
+farmTextBox.FontFace = Font.new("rbxasset://fonts/families/FredokaOne.json", Enum.FontWeight.Regular, Enum.FontStyle.Normal)
+farmTextBox.Parent = autoFarmFrame
+
+local farmTextBoxStroke = Instance.new("UIStroke")
+farmTextBoxStroke.Thickness = 2
+farmTextBoxStroke.Color = Color3.fromRGB(21, 21, 21)
+farmTextBoxStroke.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
+farmTextBoxStroke.Parent = farmTextBox
+
+local farmStartButton = Instance.new("TextButton")
+farmStartButton.Name = "Button"
+farmStartButton.Size = UDim2.new(0.67549, 0, 0.1977, 0)
+farmStartButton.Position = UDim2.new(0.16137, 0, 0.44524, 0)
+farmStartButton.BackgroundColor3 = Color3.fromRGB(255, 0, 0)
+farmStartButton.BorderColor3 = Color3.fromRGB(0, 0, 0)
+farmStartButton.BorderSizePixel = 0
+farmStartButton.Text = "Auto Farm: OFF"
+farmStartButton.TextColor3 = Color3.fromRGB(86, 0, 0)
+farmStartButton.TextSize = 14
+farmStartButton.TextScaled = true
+farmStartButton.TextWrapped = true
+farmStartButton.FontFace = Font.new("rbxasset://fonts/families/FredokaOne.json", Enum.FontWeight.Regular, Enum.FontStyle.Normal)
+farmStartButton.Parent = autoFarmFrame
+
+local farmStartButtonStroke = Instance.new("UIStroke")
+farmStartButtonStroke.Thickness = 2
+farmStartButtonStroke.Color = Color3.fromRGB(86, 0, 0)
+farmStartButtonStroke.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
+farmStartButtonStroke.Parent = farmStartButton
+
+local teleportsFrame = Instance.new("Frame")
+teleportsFrame.Name = "TeleportsFrame"
+teleportsFrame.Size = UDim2.new(0, 204, 0, 170)
+teleportsFrame.Position = UDim2.new(0.39104, 0, 0.14573, 0)
+teleportsFrame.BackgroundTransparency = 1
+teleportsFrame.BorderSizePixel = 0
+teleportsFrame.Visible = false
+teleportsFrame.Parent = mainFrame
+
+local tpTextBox = Instance.new("TextBox")
+tpTextBox.Name = "TextBox"
+tpTextBox.Size = UDim2.new(0.67549, 0, 0.1977, 0)
+tpTextBox.Position = UDim2.new(0.16137, 0, 0.18824, 0)
+tpTextBox.BackgroundColor3 = Color3.fromRGB(31, 31, 31)
+tpTextBox.BorderColor3 = Color3.fromRGB(0, 0, 0)
+tpTextBox.BorderSizePixel = 0
+tpTextBox.Text = "STAGE (1-9)"
+tpTextBox.TextColor3 = Color3.fromRGB(255, 255, 255)
+tpTextBox.TextSize = 14
+tpTextBox.TextScaled = true
+tpTextBox.TextWrapped = true
+tpTextBox.FontFace = Font.new("rbxasset://fonts/families/FredokaOne.json", Enum.FontWeight.Regular, Enum.FontStyle.Normal)
+tpTextBox.Parent = teleportsFrame
+
+local tpTextBoxStroke = Instance.new("UIStroke")
+tpTextBoxStroke.Thickness = 2
+tpTextBoxStroke.Color = Color3.fromRGB(21, 21, 21)
+tpTextBoxStroke.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
+tpTextBoxStroke.Parent = tpTextBox
+
+local tpActionButton = Instance.new("TextButton")
+tpActionButton.Name = "Button"
+tpActionButton.Size = UDim2.new(0.67549, 0, 0.1977, 0)
+tpActionButton.Position = UDim2.new(0.16137, 0, 0.44524, 0)
+tpActionButton.BackgroundColor3 = Color3.fromRGB(86, 255, 0)
+tpActionButton.BorderColor3 = Color3.fromRGB(0, 0, 0)
+tpActionButton.BorderSizePixel = 0
+tpActionButton.Text = "Teleport"
+tpActionButton.TextColor3 = Color3.fromRGB(0, 86, 0)
+tpActionButton.TextSize = 14
+tpActionButton.TextScaled = true
+tpActionButton.TextWrapped = true
+tpActionButton.FontFace = Font.new("rbxasset://fonts/families/FredokaOne.json", Enum.FontWeight.Regular, Enum.FontStyle.Normal)
+tpActionButton.Parent = teleportsFrame
+
+local tpActionButtonStroke = Instance.new("UIStroke")
+tpActionButtonStroke.Thickness = 2
+tpActionButtonStroke.Color = Color3.fromRGB(0, 86, 0)
+tpActionButtonStroke.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
+tpActionButtonStroke.Parent = tpActionButton
 
 local farmEnabled = false
+
+autoFarmButton.MouseButton1Click:Connect(function()
+	autoFarmFrame.Visible = true
+	teleportsFrame.Visible = false
+end)
+
+teleportsButton.MouseButton1Click:Connect(function()
+	autoFarmFrame.Visible = false
+	teleportsFrame.Visible = true
+end)
 
 closeButton.MouseButton1Click:Connect(function()
 	farmEnabled = false
 	autoFarm:Destroy()
 end)
 
-button.MouseButton1Click:Connect(function()
+local function getStageEnd(stageNum)
+	local stagesFolder = workspace:FindFirstChild("Map") 
+		and workspace.Map:FindFirstChild("World1") 
+		and workspace.Map.World1:FindFirstChild("Stages")
+
+	if stagesFolder then
+		local stage = stagesFolder:FindFirstChild("Stage" .. tostring(stageNum))
+		if stage and stage:FindFirstChild("Main") and stage.Main:FindFirstChild("StageEnd") then
+			return stage.Main.StageEnd
+		end
+	end
+	return nil
+end
+
+local function teleportToTarget(targetObject)
+	if not targetObject then return end
+	
+	local targetCFrame = targetObject:IsA("Model") and targetObject:GetPivot() or targetObject.CFrame
+	local targetPosition = targetCFrame.Position
+	
+	player:RequestStreamAroundAsync(targetPosition)
+
+	local character = player.Character
+	if character and character:FindFirstChild("HumanoidRootPart") then
+		character.HumanoidRootPart.CFrame = targetCFrame + Vector3.new(0, 3, 0)
+	end
+end
+
+farmStartButton.MouseButton1Click:Connect(function()
 	farmEnabled = not farmEnabled
 
 	if farmEnabled then
-		button.BackgroundColor3 = Color3.fromRGB(50, 200, 50)
-		button.Text = "Auto Farm: ON"
+		farmStartButton.BackgroundColor3 = Color3.fromRGB(50, 200, 50)
+		farmStartButton.Text = "Auto Farm: ON"
+		farmStartButtonStroke.Color = Color3.fromRGB(0, 86, 0)
 
 		task.spawn(function()
 			while farmEnabled do
-				local stageNum = tonumber(textBox.Text)
+				local stageNum = tonumber(farmTextBox.Text)
 				if stageNum then
-					local stagesFolder = workspace:FindFirstChild("Map") 
-						and workspace.Map:FindFirstChild("World1") 
-						and workspace.Map.World1:FindFirstChild("Stages")
-
-					if stagesFolder then
-						local stage = stagesFolder:FindFirstChild("Stage" .. tostring(stageNum))
-						if stage and stage:FindFirstChild("NormalWin") and stage.NormalWin:FindFirstChild("Button") then
-							local targetButton = stage.NormalWin.Button
-							player:RequestStreamAroundAsync(targetButton.Position)
-							
-							local character = player.Character
-							if character and character:FindFirstChild("HumanoidRootPart") then
-								character.HumanoidRootPart.CFrame = targetButton.CFrame + Vector3.new(0, 3, 0)
-							end
-						end
+					local stageEnd = getStageEnd(stageNum)
+					if stageEnd then
+						teleportToTarget(stageEnd)
 					end
 				end
-				task.wait(0.5)
+				task.wait(3)
 			end
 		end)
 	else
-		button.BackgroundColor3 = Color3.fromRGB(255, 0, 0)
-		button.Text = "Auto Farm: OFF"
+		farmStartButton.BackgroundColor3 = Color3.fromRGB(255, 0, 0)
+		farmStartButton.Text = "Auto Farm: OFF"
+		farmStartButtonStroke.Color = Color3.fromRGB(86, 0, 0)
+	end
+end)
+
+tpActionButton.MouseButton1Click:Connect(function()
+	local stageNum = tonumber(tpTextBox.Text)
+	if stageNum then
+		local stageEnd = getStageEnd(stageNum)
+		if stageEnd then
+			teleportToTarget(stageEnd)
+		end
 	end
 end)
