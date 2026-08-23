@@ -237,31 +237,37 @@ closeButton.MouseButton1Click:Connect(function()
 	autoFarm:Destroy()
 end)
 
-local function getStageEnd(stageNum)
+local function getWinButton(stageNum)
 	local stagesFolder = workspace:FindFirstChild("Map") 
 		and workspace.Map:FindFirstChild("World1") 
 		and workspace.Map.World1:FindFirstChild("Stages")
 
 	if stagesFolder then
 		local stage = stagesFolder:FindFirstChild("Stage" .. tostring(stageNum))
-		if stage and stage:FindFirstChild("Main") and stage.Main:FindFirstChild("StageEnd") then
-			return stage.Main.StageEnd
+		if stage and stage:FindFirstChild("NormalWin") and stage.NormalWin:FindFirstChild("Button") then
+			return stage.NormalWin.Button
 		end
 	end
 	return nil
 end
 
-local function teleportToTarget(targetObject)
-	if not targetObject then return end
-	
-	local targetCFrame = targetObject:IsA("Model") and targetObject:GetPivot() or targetObject.CFrame
-	local targetPosition = targetCFrame.Position
-	
-	player:RequestStreamAroundAsync(targetPosition)
+local function getStageModel(stageNum)
+	local stagesFolder = workspace:FindFirstChild("Map") 
+		and workspace.Map:FindFirstChild("World1") 
+		and workspace.Map.World1:FindFirstChild("Stages")
+
+	if stagesFolder then
+		return stagesFolder:FindFirstChild("Stage" .. tostring(stageNum))
+	end
+	return nil
+end
+
+local function teleportToCFrame(cframe)
+	player:RequestStreamAroundAsync(cframe.Position)
 
 	local character = player.Character
 	if character and character:FindFirstChild("HumanoidRootPart") then
-		character.HumanoidRootPart.CFrame = targetCFrame + Vector3.new(0, 3, 0)
+		character.HumanoidRootPart.CFrame = cframe + Vector3.new(0, 6, 0)
 	end
 end
 
@@ -277,9 +283,9 @@ farmStartButton.MouseButton1Click:Connect(function()
 			while farmEnabled do
 				local stageNum = tonumber(farmTextBox.Text)
 				if stageNum then
-					local stageEnd = getStageEnd(stageNum)
-					if stageEnd then
-						teleportToTarget(stageEnd)
+					local winBtn = getWinButton(stageNum)
+					if winBtn then
+						teleportToCFrame(winBtn.CFrame)
 					end
 				end
 				task.wait(3)
@@ -295,9 +301,10 @@ end)
 tpActionButton.MouseButton1Click:Connect(function()
 	local stageNum = tonumber(tpTextBox.Text)
 	if stageNum then
-		local stageEnd = getStageEnd(stageNum)
-		if stageEnd then
-			teleportToTarget(stageEnd)
+		local stage = getStageModel(stageNum)
+		if stage then
+			local targetCFrame = stage:IsA("Model") and stage:GetPivot() or stage.CFrame
+			teleportToCFrame(targetCFrame)
 		end
 	end
 end)
