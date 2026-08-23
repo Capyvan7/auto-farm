@@ -237,37 +237,65 @@ closeButton.MouseButton1Click:Connect(function()
 	autoFarm:Destroy()
 end)
 
-local function getWinButton(stageNum)
-	local stagesFolder = workspace:FindFirstChild("Map") 
-		and workspace.Map:FindFirstChild("World1") 
-		and workspace.Map.World1:FindFirstChild("Stages")
+local function getStagesFolder()
+	local map = workspace:FindFirstChild("Map")
+	local world = map and map:FindFirstChild("World1")
+	return world and world:FindFirstChild("Stages")
+end
 
-	if stagesFolder then
-		local stage = stagesFolder:FindFirstChild("Stage" .. tostring(stageNum))
-		if stage and stage:FindFirstChild("NormalWin") and stage.NormalWin:FindFirstChild("Button") then
-			return stage.NormalWin.Button
+local function getWinButtonPart(stageNum)
+	local stages = getStagesFolder()
+	if stages then
+		local stage = stages:FindFirstChild("Stage" .. tostring(stageNum))
+		if stage then
+			local normalWin = stage:FindFirstChild("NormalWin")
+			if normalWin then
+				local button = normalWin:FindFirstChild("Button")
+				if button and button:IsA("BasePart") then
+					return button
+				end
+			end
 		end
 	end
 	return nil
 end
 
-local function getStageModel(stageNum)
-	local stagesFolder = workspace:FindFirstChild("Map") 
-		and workspace.Map:FindFirstChild("World1") 
-		and workspace.Map.World1:FindFirstChild("Stages")
-
-	if stagesFolder then
-		return stagesFolder:FindFirstChild("Stage" .. tostring(stageNum))
+local function getStageTargetPart(stageNum)
+	local stages = getStagesFolder()
+	if stages then
+		local stage = stages:FindFirstChild("Stage" .. tostring(stageNum))
+		if stage then
+			local main = stage:FindFirstChild("Main")
+			if main then
+				local stageEnd = main:FindFirstChild("StageEnd")
+				if stageEnd and stageEnd:IsA("BasePart") then
+					return stageEnd
+				end
+			end
+			local normalWin = stage:FindFirstChild("NormalWin")
+			if normalWin then
+				local button = normalWin:FindFirstChild("Button")
+				if button and button:IsA("BasePart") then
+					return button
+				end
+			end
+		end
 	end
 	return nil
 end
 
-local function teleportToCFrame(cframe)
-	player:RequestStreamAroundAsync(cframe.Position)
+local function teleportToPart(part)
+	if not part then return end
+
+	player:RequestStreamAroundAsync(part.Position)
+	task.wait(0.1)
 
 	local character = player.Character
-	if character and character:FindFirstChild("HumanoidRootPart") then
-		character.HumanoidRootPart.CFrame = cframe + Vector3.new(0, 6, 0)
+	if character then
+		local hrp = character:FindFirstChild("HumanoidRootPart")
+		if hrp then
+			hrp.CFrame = part.CFrame + Vector3.new(0, 3, 0)
+		end
 	end
 end
 
@@ -283,9 +311,9 @@ farmStartButton.MouseButton1Click:Connect(function()
 			while farmEnabled do
 				local stageNum = tonumber(farmTextBox.Text)
 				if stageNum then
-					local winBtn = getWinButton(stageNum)
+					local winBtn = getWinButtonPart(stageNum)
 					if winBtn then
-						teleportToCFrame(winBtn.CFrame)
+						teleportToPart(winBtn)
 					end
 				end
 				task.wait(3)
@@ -301,10 +329,9 @@ end)
 tpActionButton.MouseButton1Click:Connect(function()
 	local stageNum = tonumber(tpTextBox.Text)
 	if stageNum then
-		local stage = getStageModel(stageNum)
-		if stage then
-			local targetCFrame = stage:IsA("Model") and stage:GetPivot() or stage.CFrame
-			teleportToCFrame(targetCFrame)
+		local targetPart = getStageTargetPart(stageNum)
+		if targetPart then
+			teleportToPart(targetPart)
 		end
 	end
 end)
