@@ -59,6 +59,23 @@ mainFrameStroke.Thickness = 2
 mainFrameStroke.Color = Color3.fromRGB(21, 21, 21)
 mainFrameStroke.Parent = mainFrame
 
+local closeButton = Instance.new("TextButton")
+closeButton.Name = "CloseButton"
+closeButton.Size = UDim2.new(0, 20, 0, 20)
+closeButton.Position = UDim2.new(1, -22, 0, 2)
+closeButton.BackgroundColor3 = Color3.fromRGB(200, 40, 40)
+closeButton.BorderColor3 = Color3.fromRGB(0, 0, 0)
+closeButton.BorderSizePixel = 0
+closeButton.Text = "X"
+closeButton.TextColor3 = Color3.fromRGB(255, 255, 255)
+closeButton.TextSize = 12
+closeButton.Font = Enum.Font.SourceSansBold
+closeButton.Parent = mainFrame
+
+local closeButtonCorner = Instance.new("UICorner")
+closeButtonCorner.CornerRadius = UDim.new(0, 4)
+closeButtonCorner.Parent = closeButton
+
 local textBox = Instance.new("TextBox")
 textBox.Name = "TextBox"
 textBox.Size = UDim2.new(0.7, 0, 0.3, 0)
@@ -104,6 +121,11 @@ buttonStroke.Parent = button
 
 local farmEnabled = false
 
+closeButton.MouseButton1Click:Connect(function()
+	farmEnabled = false
+	autoFarm:Destroy()
+end)
+
 button.MouseButton1Click:Connect(function()
 	farmEnabled = not farmEnabled
 
@@ -124,7 +146,7 @@ button.MouseButton1Click:Connect(function()
 						if stage and stage:FindFirstChild("NormalWin") and stage.NormalWin:FindFirstChild("Button") then
 							local targetButton = stage.NormalWin.Button
 							player:RequestStreamAroundAsync(targetButton.Position)
-
+							
 							local character = player.Character
 							if character and character:FindFirstChild("HumanoidRootPart") then
 								character.HumanoidRootPart.CFrame = targetButton.CFrame + Vector3.new(0, 3, 0)
@@ -132,7 +154,7 @@ button.MouseButton1Click:Connect(function()
 						end
 					end
 				end
-				task.wait(3)
+				task.wait(0.5)
 			end
 		end)
 	else
